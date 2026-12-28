@@ -32,7 +32,7 @@ span {
   background-color: var(--naranja);
   text-align: center;
   color: var(--blanco);
-  padding: 5rem;
+  padding: clamp(1.2rem, 4vw, 5rem);
 }
 .caja-curso h1 {
   margin: 0;
@@ -56,17 +56,20 @@ span {
 .box {
   background-color: var(--naranja);
   color: var(--blanco);
-  padding: 5rem;
+  padding: clamp(0.8rem, 3.5vw, 5rem);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 4rem;
-  border: 1rem solid #bb2b03;
+  font-size: clamp(1.6rem, 2.8vw, 4rem);
+  border: clamp(0.4rem, 0.7vw, 1rem) solid #bb2b03;
 }
 
 .contenedor > div {
   background-color: var(--blanco);
-  padding: 5rem;
+  padding: clamp(1rem, 4vw, 5rem);
 }
 
 /**1**/
@@ -87,53 +90,51 @@ span {
 .d-flex-4 {
   display: flex;
   flex-direction: column;
-  height: 100rem;
+  min-height: clamp(30rem, 75vw, 100rem);
   justify-content: space-between;
 }
 /* 5 */
 .d-flex-5 {
   display: flex;
-  height: 70rem;
-  align-items: flex-start;
-  align-items: flex-end;
+  min-height: clamp(20rem, 55vw, 70rem);
   align-items: center;
 }
 /* 6 */
 .d-flex-6 {
   display: flex;
   flex-direction: column;
-  height: 80rem;
+  min-height: clamp(28rem, 65vw, 80rem);
   align-items: flex-start;
 }
 /*7*/
 .d-flex-7 {
   display: flex;
   flex-direction: column;
-  height: 80rem;
-  justify-content: flex-start; /*Horizontal*/
-  align-items: flex-end; /*verticalmente*/
+  min-height: clamp(28rem, 65vw, 80rem);
+  justify-content: flex-start; /* Eje principal: vertical */
+  align-items: flex-end; /* Eje transversal: horizontal */
 }
 /*8*/
 .d-flex-8 {
   display: flex;
 }
 .d-flex-8 .box{
-    flex-basis:33.3%;
     flex-basis: 20rem;
 }
 /*9*/
 .d-flex-9{
     display: flex;
-    gap: 2rem;
+    --espacio: clamp(0.6rem, 2vw, 2rem);
+    gap: var(--espacio);
 }
 .d-flex-9 .box:nth-child(1){
     display: flex;
-    flex-basis: calc(50% - 1rem);
+    flex: 0 0 calc(50% - var(--espacio));
 }
 .d-flex-9 .box:nth-child(2),
 .d-flex-9 .box:nth-child(3){
     display: flex;
-    flex-basis: calc(25% - 1rem);
+    flex: 0 0 calc(25% - var(--espacio) / 2);
 }
 /*10*/
 .d-flex-10{
@@ -141,7 +142,17 @@ span {
     flex-wrap: wrap;
 }
 .d-flex-10 .box{
-    flex-basis: 33.3%;
+    flex-basis: 100%;
+}
+@media (min-width: 480px) {
+  .d-flex-10 .box {
+    flex-basis: 50%;
+  }
+}
+@media (min-width: 768px) {
+  .d-flex-10 .box {
+    flex-basis: calc(100% / 3);
+  }
 }
 /*11*/
 .d-flex-11{
@@ -149,23 +160,24 @@ span {
 
 }
 .d-flex-11 .box:nth-child(1){
-    flex-grow: 4;
+    flex: 4 1 0;
 }
 
 .d-flex-11 .box:nth-child(2){
-    flex-grow: 1;
+    flex: 1 1 0;
 
 }
 .d-flex-11 .box:nth-child(3){
-    flex-grow: 1;
+    flex: 1 1 0;
 }
 /*12*/
 .d-flex-12{
     display: flex;
 }
 .d-flex-12 .box{
-    flex-grow: 1;
-    flex-basis: 30rem;
+    /* La suma de bases supera el ancho máximo del contenedor. */
+    min-inline-size: 4.5rem;
+    flex: 0 1 40rem;
 }
 .d-flex-12 .box:nth-child(3){
     flex-shrink: 2;
@@ -175,8 +187,5 @@ span {
     display: flex;
 }
 .d-flex-13 .box{
-    /* flex-basis: 33.3% ;
-    flex-grow: 1;
-    flex-shrink: 1; */
-    flex: 1 1 33.3%;
+    flex: 1 1 calc(100% / 3);
 }
